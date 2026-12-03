@@ -10,6 +10,22 @@
     <string name="inputs">Inputs</string>
     <string name="all_apps">All apps</string>
     <string name="settings">Settings</string>
+    <string name="band_menu">Inputs, all apps and settings</string>
+    <string name="inputs_message">HDMI and the other inputs of the TV</string>
+    <string name="all_apps_message">Every app on the TV; add apps to the band or take them off</string>
+    <string name="settings_message">The settings of the TV</string>
+    <string name="rows_layout_title">Classic home screen</string>
+    <string name="layout_title">Home screen</string>
+    <string name="layout_band">Apps in a band on the right</string>
+    <string name="layout_rows">Apps in rows (the classic home screen)</string>
+    <string name="in_app">· in %1$s</string>
+    <string name="move_to_top">Move to top</string>
+    <string name="move_banner">Moving %1$s · Up/Down to move it · OK to place it · Back to cancel</string>
+    <string name="smarttube_row">Row: %1$s</string>
+    <string name="smarttube_row_title">SmartTube row</string>
+    <string name="row_recommended">Recommended</string>
+    <string name="row_subscriptions">Subscriptions</string>
+    <string name="row_history">History</string>
 
     <string name="loading">Loading…</string>
     <string name="loading_message">Fetching what you were watching</string>

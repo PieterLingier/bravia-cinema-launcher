@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The band layout's bar while an app is being moved. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="20dp" />
+    <solid android:color="#E608090C" />
+    <stroke android:width="2dp" android:color="@color/accent" />
+</shape>

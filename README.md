@@ -37,6 +37,18 @@ VTM GO, Play). Everything else works on any Android TV.
   "smart" under the logo; YouTube itself can still be added next to it.
 - Inputs, All apps and Settings stay one press away in the top bar.
 
+### Two layouts
+- **Rows** (the default): Continue watching on top, your apps in rows below.
+- **Band:** your apps in a band on the right, the **TV guide** first. The focused app is always in the middle, full
+  size with the focus ring; the ones above and below it are smaller and fainter (90, 80, 70 %). Up and Down turn the
+  band, which goes round. Below the hero, one row for the focused app: Continue watching for Plex, Netflix and other
+  apps that publish it (SmartTube: one of its home-screen rows, Recommended by default); the episodes of the series you
+  follow for the TV guide; and for VRT MAX, VTM GO and Play, the followed series on their channels (those apps publish
+  nothing themselves). No row when an app has nothing. With fewer than seven apps, the band shows as many above the
+  middle as below it, never one twice. **Settings** is the band's last tile: its row holds Inputs, All apps, the TV's
+  settings and the classic home screen (OK on the tile goes into its row).
+- Switch: hold OK on Settings (rows), or the last card in the Settings tile's row (band).
+
 ### Remote buttons
 - Any spare button on the remote can open an app or the guide: hold OK on the app, pick **Assign a remote button**,
   press the button. The Google Play button opens Plex out of the box.
@@ -55,7 +67,11 @@ VTM GO, Play). Everything else works on any Android TV.
 | Guide | The TV guide, from anywhere |
 | ⏪ ⏩ ⏯ in the guide | A day back or ahead, back to now |
 | Program +/− | The next or previous channel, while watching one from the guide |
-| Home or Back | Back to the start of the home screen |
+| Home or Back | Back to the start of the home screen (band: back to the band; Home: to the TV guide) |
+| Hold OK on Settings (rows) | Switch to the band layout |
+| Hold OK on an app in the band | Move it (a bar at the top says it: Up/Down carry it, OK puts it down, Back cancels), move it to the top, remove it, assign a remote button to it; for SmartTube, pick its row (Recommended, Subscriptions or History) |
+| Up / Down in the band | Turn the band; also from the row, which then shows the next app's row |
+| Left / Right in the band | Through the focused app's row: from the band into its first card; Left on the first card back to the band |
 
 ## Install
 
@@ -136,7 +152,8 @@ debug key, so a build from another PC can't update an installed copy in place: u
 
 | File | Role |
 |---|---|
-| `HomeActivity.kt` | The home screen: hero, rows, top bar, backdrops |
+| `HomeActivity.kt` | The home screen: hero, rows, top bar, backdrops; the band layout |
+| `AppBand.kt` | The band layout's turning band of apps: sizes and places the tiles by their distance from the middle |
 | `Rows.kt` | The tiles of the rows and the focus zoom |
 | `Apps.kt`, `AllAppsActivity.kt` | Which apps are on the row and in what order; All apps |
 | `SmartTube.kt`, `TileBackground.kt`, `BannerArt.kt` | SmartTube's tile, plain tiles for logo-only banners, banner backdrops |
