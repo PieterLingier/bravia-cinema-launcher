@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The band layout (Prefs.LAYOUT_BAND), at 960x540 dp: the hero and the backdrop as in
+     activity_home.xml, the apps in a band on the right that turns (AppBand), and one row below for
+     the focused app. Settings is the band's last tile (its row: Inputs, All apps, Settings).
+     The views at the end are the rows layout's, kept hidden so HomeActivity finds every view it
+     knows in both layouts. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ground"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <ImageView
+        android:id="@+id/backdrop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <View
+        android:id="@+id/glow"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/scrim_left" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="230dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/scrim_bottom" />
+
+    <View
+        android:layout_width="240dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:background="@drawable/scrim_right" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:layout_marginStart="48dp"
+        android:layout_marginTop="27dp"
+        android:layout_marginEnd="182dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextClock
+            android:id="@+id/date"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:format12Hour="EEEE d MMMM"
+            android:format24Hour="EEEE d MMMM"
+            android:textColor="@color/text_soft"
+            android:textSize="13sp" />
+
+        <TextClock
+            android:id="@+id/time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="7dp"
+            android:format12Hour="h:mm"
+            android:format24Hour="HH:mm"
+            android:textColor="@color/text"
+            android:textSize="18sp" />
+
+        <!-- Settings is a tile in the band here; the button stays for HomeActivity's setup. -->
+        <ImageButton
+            android:id="@+id/btnSettings"
+            style="@style/TopButton"
+            android:contentDescription="@string/settings"
+            android:src="@drawable/ic_settings"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnInputs"
+            style="@style/TopButton"
+            android:visibility="gone"
+            android:contentDescription="@string/inputs"
+            android:src="@drawable/ic_inputs" />
+
+        <ImageButton
+            android:id="@+id/btnGuide"
+            style="@style/TopButton"
+            android:visibility="gone"
+            android:contentDescription="@string/guide"
+            android:src="@drawable/ic_guide" />
+
+        <ImageButton
+            android:id="@+id/btnAllApps"
+            style="@style/TopButton"
+            android:visibility="gone"
+            android:contentDescription="@string/all_apps"
+            android:src="@drawable/ic_apps" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/hero"
+        android:layout_width="560dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="48dp"
+        android:layout_marginTop="66dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/heroTitle"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:autoSizeMaxTextSize="44sp"
+            android:autoSizeMinTextSize="26sp"
+            android:autoSizeTextType="uniform"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/text"
+            android:textSize="44sp" />
+
+        <TextView
+            android:id="@+id/heroMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/text_soft"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:id="@+id/heroProgressRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ProgressBar
+                android:id="@+id/heroProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="210dp"
+                android:layout_height="3dp"
+                android:max="1000"
+                android:maxHeight="3dp"
+                android:minHeight="3dp"
+                android:progressDrawable="@drawable/progress_hero" />
+
+            <TextView
+                android:id="@+id/heroLeft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:textColor="#FFE6E9EE"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- The focused app's row (hidden when it has none), its label under it. -->
+    <androidx.leanback.widget.HorizontalGridView
+        android:id="@+id/cwRow"
+        android:layout_width="match_parent"
+        android:layout_height="118dp"
+        android:layout_gravity="bottom"
+        android:layout_marginEnd="170dp"
+        android:layout_marginBottom="44dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingStart="48dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone"
+        app:focusOutEnd="false"
+        app:focusOutFront="false" />
+
+    <LinearLayout
+        android:id="@+id/cwHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="48dp"
+        android:layout_marginBottom="24dp"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/cwLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/continue_watching"
+            android:textColor="@color/text"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/cwSource"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:textColor="@color/text_faint"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- The band: 126x71 dp tiles, sized and moved by AppBand. -->
+    <androidx.leanback.widget.VerticalGridView
+        android:id="@+id/bandGrid"
+        android:layout_width="150dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:layout_marginEnd="8dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        app:focusOutFront="false"
+        app:focusOutEnd="false"
+        app:focusOutSideStart="true"
+        app:focusOutSideEnd="false" />
+
+    <!-- The rows layout's views, never shown here. -->
+    <LinearLayout
+        android:id="@+id/cwHeader2"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/cwLabel2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/cwSource2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <androidx.leanback.widget.HorizontalGridView
+        android:id="@+id/cwRow2"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/appsLabel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <androidx.leanback.widget.VerticalGridView
+        android:id="@+id/appsGrid"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <androidx.leanback.widget.HorizontalGridView
+        android:id="@+id/appsRow"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <!-- While an app is being moved (HomeActivity.startBandMove): what the keys do. -->
+    <TextView
+        android:id="@+id/moveBanner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="22dp"
+        android:background="@drawable/move_banner_bg"
+        android:paddingStart="22dp"
+        android:paddingTop="9dp"
+        android:paddingEnd="22dp"
+        android:paddingBottom="9dp"
+        android:textColor="@color/text"
+        android:textSize="15sp"
+        android:visibility="gone" />
+</FrameLayout>

@@ -70,6 +70,20 @@ class Prefs(context: Context) {
             sp.edit().putString(KEY_CW_SOURCES, value.joinToString("\n")).remove(KEY_CW_SOURCE).apply()
         }
 
+    /** The home screen's layout: [LAYOUT_ROWS] (rows of apps under Continue watching) or [LAYOUT_BAND]. */
+    var homeLayout: String
+        get() = sp.getString(KEY_LAYOUT, null) ?: LAYOUT_ROWS
+        set(value) {
+            sp.edit().putString(KEY_LAYOUT, value).apply()
+        }
+
+    /** Which of SmartTube's home-screen rows the band layout shows for it ([TvArt.ROW_RECOMMENDED]…). */
+    var smartTubeRow: String
+        get() = sp.getString(KEY_SMARTTUBE_ROW, null) ?: TvArt.ROW_RECOMMENDED
+        set(value) {
+            sp.edit().putString(KEY_SMARTTUBE_ROW, value).apply()
+        }
+
     /**
      * Remote buttons that open an app ([RemoteButtons.id] → package, or [RemoteButtons.GUIDE]);
      * [RemoteButtons.DEFAULT] until changed. Buttons saved by an older Cinema get Guide → guide
@@ -139,24 +153,30 @@ class Prefs(context: Context) {
         server = null
     }
 
-    private companion object {
-        const val KEY_CLIENT_ID = "clientId"
-        const val KEY_TOKEN = "plexToken"
-        const val KEY_SERVER_URL = "serverUrl"
-        const val KEY_SERVER_NAME = "serverName"
-        const val KEY_SERVER_ID = "serverId"
-        const val KEY_SERVER_TOKEN = "serverToken"
-        const val KEY_ROW = "rowOrder"
-        const val KEY_KNOWN = "knownPackages"
-        const val KEY_CW_SOURCE = "cwSource"
-        const val KEY_CW_SOURCES = "cwSources"
-        const val KEY_BUTTONS = "buttonApps"
-        const val KEY_BUTTONS_GUIDE = "buttonAppsGuide" // saved since the guide could be assigned
-        const val KEY_FOLLOWED = "followedSeries"
-        const val KEY_EPISODES = "newEpisodes"
-        const val KEY_EPISODES_UNTIL = "newEpisodesUntil"
-        const val KEY_EPISODES_SEEN = "newEpisodesSeen"
-        const val KEY_SERIES_PAGES = "seriesPages"
-        const val KEY_PLAYBACK = "seriesPlayback"
+    companion object {
+        const val LAYOUT_ROWS = "rows"
+        /** The apps in a band on the right that turns (HomeActivity), one row below for the focused app. */
+        const val LAYOUT_BAND = "band"
+
+        private const val KEY_LAYOUT = "homeLayout"
+        private const val KEY_SMARTTUBE_ROW = "smartTubeRow"
+        private const val KEY_CLIENT_ID = "clientId"
+        private const val KEY_TOKEN = "plexToken"
+        private const val KEY_SERVER_URL = "serverUrl"
+        private const val KEY_SERVER_NAME = "serverName"
+        private const val KEY_SERVER_ID = "serverId"
+        private const val KEY_SERVER_TOKEN = "serverToken"
+        private const val KEY_ROW = "rowOrder"
+        private const val KEY_KNOWN = "knownPackages"
+        private const val KEY_CW_SOURCE = "cwSource"
+        private const val KEY_CW_SOURCES = "cwSources"
+        private const val KEY_BUTTONS = "buttonApps"
+        private const val KEY_BUTTONS_GUIDE = "buttonAppsGuide" // saved since the guide could be assigned
+        private const val KEY_FOLLOWED = "followedSeries"
+        private const val KEY_EPISODES = "newEpisodes"
+        private const val KEY_EPISODES_UNTIL = "newEpisodesUntil"
+        private const val KEY_EPISODES_SEEN = "newEpisodesSeen"
+        private const val KEY_SERIES_PAGES = "seriesPages"
+        private const val KEY_PLAYBACK = "seriesPlayback"
     }
 }
