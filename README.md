@@ -82,7 +82,7 @@ and from a computer:
 
 ```powershell
 adb connect <TV-IP>:5555
-adb install -r cinema-launcher-1.17.apk
+adb install -r cinema-launcher-1.18.apk
 ```
 
 A newer version installs the same way, over the old one; your Plex link, app order, buttons and followed series stay.
