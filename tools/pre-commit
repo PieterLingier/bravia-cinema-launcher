@@ -1,0 +1,35 @@
+#!/bin/sh
+# Before each commit: warn when an open pull request on GitHub changes the same files, so its
+# changes can be looked at (or merged first) before they conflict. Only warns, never blocks; says
+# nothing when gh is missing, not signed in, or offline.
+#
+# Test without committing: CINEMA_HOOK_FILES="src/main/kotlin/Apps.kt" CINEMA_HOOK_STATE=merged sh .git/hooks/pre-commit
+
+REPO=PieterLingier/bravia-cinema-launcher
+STATE=${CINEMA_HOOK_STATE:-open}
+
+command -v gh >/dev/null 2>&1 || exit 0
+files=${CINEMA_HOOK_FILES:-$(git diff --cached --name-only)}
+[ -n "$files" ] || exit 0
+
+# One line per file an open pull request changes: number<TAB>path<TAB>title<TAB>url
+prs=$(timeout 15 gh pr list --repo "$REPO" --state "$STATE" --limit 50 \
+    --json number,title,url,files \
+    --jq '.[] | . as $p | .files[] | "\($p.number)\t\(.path)\t\($p.title)\t\($p.url)"' 2>/dev/null) || exit 0
+[ -n "$prs" ] || exit 0
+
+hits=$(printf '%s\n' "$prs" | while IFS="$(printf '\t')" read -r num path title url; do
+    printf '%s\n' "$files" | grep -qxF "$path" && printf '%s\t%s\t%s\t%s\n' "$num" "$title" "$url" "$path"
+done)
+[ -n "$hits" ] || exit 0
+
+{
+    echo ""
+    echo "Heads-up: open pull requests change files in this commit:"
+    printf '%s\n' "$hits" | awk -F'\t' '
+        { if (!($1 in seen)) { order[++n] = $1; title[$1] = $2; url[$1] = $3 }; seen[$1] = seen[$1] "\n      " $4 }
+        END { for (i = 1; i <= n; i++) { p = order[i]; printf "  #%s %s\n    %s%s\n", p, title[p], url[p], seen[p] } }'
+    echo "(Committing anyway; check whether they still apply, or merge them first.)"
+    echo ""
+} >&2
+exit 0
